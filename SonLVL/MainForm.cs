@@ -2611,7 +2611,7 @@ namespace SonicRetro.SonLVL.GUI
 							else
 								scrlind = 0;
 
-							int width = Math.Min((lvlsize.Width * 128) - camera.X, dispRect.Width);
+							int width = Math.Min((lvlsize.Width * 128) - camera.X - 1, dispRect.Width);
 
 							for (; scrlind < LevelData.BGScroll[bglayer].Count && LevelData.BGScroll[bglayer][scrlind].StartPos < dispRect.Bottom; scrlind++)
 							{
@@ -2625,7 +2625,7 @@ namespace SonicRetro.SonLVL.GUI
 								if (scrollList.SelectedIndex == scrlind)
 								{
 									LevelImg8bpp.DrawLine(Color.Blue, 0, scrollData.StartPos - camera.Y, width, scrollData.StartPos - camera.Y);
-									LevelImg8bpp.FillRectangle(Color.FromArgb(254, Color.Blue), 0, scrollData.StartPos - camera.Y, width, height);
+									LevelImg8bpp.FillRectangle(Color.FromArgb(254, Color.Blue), 0, scrollData.StartPos - camera.Y, width + 1, height);
 								}
 								else
 									LevelImg8bpp.DrawLine(Color.Yellow, 0, scrollData.StartPos - camera.Y, width, scrollData.StartPos - camera.Y);
@@ -2647,7 +2647,7 @@ namespace SonicRetro.SonLVL.GUI
 							else
 								scrlind = 0;
 
-							int height = Math.Min((lvlsize.Height * 128) - camera.Y, dispRect.Height);
+							int height = Math.Min((lvlsize.Height * 128) - camera.Y - 1, dispRect.Height);
 
 							for (; scrlind < LevelData.BGScroll[bglayer].Count && LevelData.BGScroll[bglayer][scrlind].StartPos < dispRect.Right; scrlind++)
 							{
@@ -2661,7 +2661,7 @@ namespace SonicRetro.SonLVL.GUI
 								if (scrollList.SelectedIndex == scrlind)
 								{
 									LevelImg8bpp.DrawLine(Color.Blue, scrollData.StartPos - camera.X, 0, scrollData.StartPos - camera.X, height);
-									LevelImg8bpp.FillRectangle(Color.FromArgb(254, Color.Blue), scrollData.StartPos - camera.X, 0, width, height);
+									LevelImg8bpp.FillRectangle(Color.FromArgb(254, Color.Blue), scrollData.StartPos - camera.X, 0, width, height + 1);
 								}
 								else
 									LevelImg8bpp.DrawLine(Color.Yellow, scrollData.StartPos - camera.X, 0, scrollData.StartPos - camera.X, height);
