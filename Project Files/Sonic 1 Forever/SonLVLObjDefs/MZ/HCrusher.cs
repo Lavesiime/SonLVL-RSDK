@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Drawing;
 
-namespace S1ObjectDefinitions.MZ
+namespace S1FObjectDefinitions.MZ
 {
 	class HCrusher : ObjectDefinition
 	{
-		private PropertySpec[] properties = new PropertySpec[2];
+		private PropertySpec[] properties = new PropertySpec[3];
 		private Sprite[,,] sprites = new Sprite[2,4,2]; // direction, length, triggered
 		private Sprite[,,] debug = new Sprite[2,4,2]; // direction, length, triggered
 		
@@ -17,6 +17,7 @@ namespace S1ObjectDefinitions.MZ
 			
 			// note - even if right facing crushers don't work in the base game by default, we're still going to respect them, so they still have a proper render and debug vis and everything
 			// (and honestly i think this object is one of the coolest ones in the game, i'd love to see someone fix that bug up and use this obj in a custom level-)
+			// #Forever update: they fixed ittt!!!!!!
 			
 			BitmapBits sheet = LevelData.GetSpriteSheet("MZ/Objects.gif");
 			
@@ -94,9 +95,9 @@ namespace S1ObjectDefinitions.MZ
 				(obj) => (obj.PropertyValue & 0x80) == 0x80,
 				(obj, value) => obj.PropertyValue = (byte)((obj.PropertyValue & ~0x80) | ((bool)value ? 0x80 : 0x00)));
 			
-			/*
 			// Well.. it *should* work like this, but right-facing crushers aren't programmed correctly in the actual game, so...
 			// To restore this property, just remove the block comment markers and change the "PropertySpec[2]" at the top of the script to be a 3 instead
+			// #Forever - yayyyy they fixed it!!!!
 			properties[2] = new PropertySpec("Direction", typeof(int), "Extended",
 				"Which direction this crusher should extend in.", null, new Dictionary<string, int>
 				{
@@ -105,7 +106,6 @@ namespace S1ObjectDefinitions.MZ
 				},
 				(obj) => obj.PropertyValue & 0x40,
 				(obj, value) => obj.PropertyValue = (byte)((obj.PropertyValue & ~0x40) | (int)value));
-			*/
 		}
 
 		public override ReadOnlyCollection<byte> Subtypes

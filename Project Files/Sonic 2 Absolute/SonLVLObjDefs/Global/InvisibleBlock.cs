@@ -28,10 +28,7 @@ namespace S2AObjectDefinitions.Global
 			sprites[0] = new Sprite(sheet.GetSection(1, 176, 16, 14), -8, -7);
 			sprites[1] = new Sprite(sheet.GetSection(17, 176, 16, 14), -8, -7);
 			sprites[2] = new Sprite(sheet.GetSection(1, 190, 16, 14), -8, -7);
-			sprites[3] = new Sprite(sheet.GetSection(117, 19, 16, 14), -8, -7); // in-game uses a Mission Block, but let's stick with a Knuckles cube
-			
-			sprites[3] = new Sprite(new Sprite(sprites[3], -8, -8), new Sprite(sprites[3],  8, -8),
-			                        new Sprite(sprites[3], -8,  8), new Sprite(sprites[3],  8,  8));
+			sprites[3] = new Sprite(sheet.GetSection(257, 1, 32, 32), -16, -16); // people don't even say bless you anymore they just look at you like
 			
 			// object icon, 2x2 box
 			sprites[4] = new Sprite(new Sprite(sprites[0], -8, -8), new Sprite(sprites[0],  8, -8),
@@ -62,7 +59,7 @@ namespace S2AObjectDefinitions.Global
 						{ "Solid", 0 },
 						{ "Eject Left", 1 },
 						{ "Eject Right", 2 },
-						{ "Climbable", 3 }
+						{ "Mission Block", 3 }
 					},
 					(obj) => ((V4ObjectEntry)obj).State,
 					(obj, value) => ((V4ObjectEntry)obj).State = (int)value);

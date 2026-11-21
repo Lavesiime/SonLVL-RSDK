@@ -6,9 +6,11 @@
     </ImageFromSheet>
   </Images>
   <Properties>
-    <Property name="Grab Duration" description="How long, in seconds, the player is able to hang on this bar for."  type="int" startbit="0" length="8" />
+    <Property name="Grab Duration" description="How long, in seconds, the player is able to hang on this bar for. 0 is indefinite"  type="int" startbit="0" length="8" />
   </Properties>
   <Subtypes>
+    <Subtype id="01" name="1 Second Grab Duration" image="bar" />
+    <Subtype id="02" name="2 Second Grab Duration" image="bar" />
     <Subtype id="03" name="3 Second Grab Duration" image="bar" />
     <Subtype id="04" name="4 Second Grab Duration" image="bar" />
     <Subtype id="05" name="5 Second Grab Duration" image="bar" />

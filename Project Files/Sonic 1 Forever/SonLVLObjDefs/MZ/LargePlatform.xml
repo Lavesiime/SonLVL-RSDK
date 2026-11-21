@@ -19,10 +19,10 @@
   <Enums>
     <Enum name="behaviours">
       <EnumMember name="Static" />
-      <EnumMember name="Move - Shorter" />
-      <EnumMember name="Move - Short" />
-      <EnumMember name="Move - Long" />
-      <EnumMember name="Move - Longer" />
+      <EnumMember name="Move (32px)" />
+      <EnumMember name="Move (48px)" />
+      <EnumMember name="Move (64px)" />
+      <EnumMember name="Move (96px)" />
       <EnumMember name="Dips (Fireballs)" />
     </Enum>
     <Enum name="movedirs">

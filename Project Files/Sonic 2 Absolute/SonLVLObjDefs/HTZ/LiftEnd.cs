@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Drawing;
 
-namespace S2ObjectDefinitions.HTZ
+namespace S2AObjectDefinitions.HTZ
 {
 	class LiftEnd : ObjectDefinition
 	{
@@ -20,7 +20,7 @@ namespace S2ObjectDefinitions.HTZ
 				sprites[0] = new Sprite(sheet.GetSection(174, 96, 16, 80), -8, -56);
 				sprites[1] = new Sprite(sheet.GetSection(174, 177, 16, 78), -8, -54);
 				sprites[2] = new Sprite(sheet.GetSection(126, 123, 16, 16), -8, -24);
-				sprites[3] = new Sprite(sheet.GetSection(108, 123, 16, 16), -9, -24);
+				sprites[3] = new Sprite(sheet.GetSection(109, 123, 16, 16), -8, -24);
 				
 				properties[0] = new PropertySpec("Frame", typeof(int), "Extended",
 					"Which frame this object should use.", null, new Dictionary<string, int>

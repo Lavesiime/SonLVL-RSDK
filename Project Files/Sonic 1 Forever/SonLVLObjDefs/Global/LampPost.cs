@@ -13,9 +13,9 @@ namespace S1FObjectDefinitions.Global
 		
 		public override void Init(ObjectData data)
 		{
-			BitmapBits sheet = LevelData.GetSpriteSheet("Global/KnuxGreyShield.gif"); // don't mind the sheet name, i'm kind of confused too..
+			BitmapBits sheet = LevelData.GetSpriteSheet("Global/Items.gif");
 			sprites[0] = new Sprite(sheet.GetSection(1, 137, 16, 64), -8, -44);  // normal
-			sprites[1] = new Sprite(sheet.GetSection(35, 206, 26, 46), -8, -26); // broken
+			sprites[1] = new Sprite(sheet.GetSection(346, 1, 26, 46), -8, -26); // broken
 			
 			// worth noting here, in the base game (not S1F stuff) lamp posts use their prop val as an "ID" type of thing,
 			// the value's used in the original game i think (as in the 1991 MD ver) but the 2013 remake just sorts them automatically

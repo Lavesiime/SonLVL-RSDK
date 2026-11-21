@@ -17,7 +17,7 @@ namespace S1FObjectDefinitions.Enemies
 			else if (LevelData.StageInfo.folder.EndsWith("Zone00"))
 				sprites[0] = new Sprite(LevelData.GetSpriteSheet("GHZ/Objects3.gif").GetSection(220, 254, 21, 40), -11, -15);
 			else
-				sprites[0] = new Sprite(LevelData.GetSpriteSheet("GHZ/Objects.gif").GetSection(214, 211, 21, 40), -11, -15);
+				sprites[0] = new Sprite(LevelData.GetSpriteSheet("GHZ/Objects2.gif").GetSection(234, 215, 21, 40), -11, -15);
 			
 			sprites[1] = new Sprite(sprites[0], true, false);
 			

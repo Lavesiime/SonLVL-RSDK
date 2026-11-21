@@ -89,7 +89,7 @@ namespace S1FObjectDefinitions.Enemies
 					return new Sprite(LevelData.GetSpriteSheet("SYZ/Objects.gif").GetSection(83, 83, 12, 12), -6, -6);
 					break;
 				case 'h': // "BossRush" (this works but yeah it's dumb, sorry-)
-					return new Sprite(LevelData.GetSpriteSheet("MBZ/Objects.gif").GetSection(35, 51, 16, 16), -8, -8);
+					return new Sprite(LevelData.GetSpriteSheet("MBZ/Objects.gif").GetSection(1, 51, 16, 16), -8, -8);
 					break;
 				case '0':
 					return new Sprite(LevelData.GetSpriteSheet("GHZ/Objects3.gif").GetSection(35, 51, 16, 16), -8, -8);
@@ -157,6 +157,7 @@ namespace S1FObjectDefinitions.Enemies
 	{
 		public override Sprite GetFrame()
 		{
+			// Forever keeps the Fire Direction property from Origins in its RSDKLoad event but it doesn't use it, we can stay as a generic def here
 			if (LevelData.StageInfo.folder.EndsWith("BossRush"))
 				return new Sprite(LevelData.GetSpriteSheet("MBZ/Objects.gif").GetSection(1, 164, 39, 39), -20, -20);
 			else if (LevelData.StageInfo.folder.EndsWith("Zone00"))

@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Drawing;
 
-namespace S2ObjectDefinitions.Global
+namespace S2AObjectDefinitions.Global
 {
 	class YellowSpring : ObjectDefinition
 	{
-		private PropertySpec[] properties = new PropertySpec[4];
+		private PropertySpec[] properties = new PropertySpec[3];
 		private Sprite[] sprites = new Sprite[8];
 		
 		public override void Init(ObjectData data)
@@ -39,12 +39,15 @@ namespace S2ObjectDefinitions.Global
 				(obj) => (obj.PropertyValue & 0x7f),
 				(obj, value) => obj.PropertyValue = (byte)((obj.PropertyValue & ~0x7f) | (int)value));;
 			
+			/*
+			// In S2A, they make all vert springs twirl you and all diag springs bounce you
 			properties[1] = new PropertySpec("Twirl", typeof(bool), "Extended",
 				"If this Spring should trigger the Twirl animation upon launch. Only affects upwards springs.", null,
 				(obj) => (obj.PropertyValue >= 0x80),
 				(obj, value) => obj.PropertyValue = (byte)((obj.PropertyValue & ~0x80) | ((bool)value ? 0x80 : 0x00)));
+			*/
 			
-			properties[2] = new PropertySpec("Override XVel", typeof(int), "Extended",
+			properties[1] = new PropertySpec("Override XVel", typeof(int), "Extended",
 				"The override x velocity this spring should use. Up right springs only.", null,
 				(obj) => (obj.PropertyValue == 4) ? ((V4ObjectEntry)obj).Value0 : 0,
 				(obj, value) => {
@@ -53,7 +56,7 @@ namespace S2ObjectDefinitions.Global
 					}
 				);
 			
-			properties[3] = new PropertySpec("Override YVel", typeof(int), "Extended",
+			properties[2] = new PropertySpec("Override YVel", typeof(int), "Extended",
 				"The override y velocity this spring should use. Up right springs only.", null,
 				(obj) => (obj.PropertyValue == 4) ? ((V4ObjectEntry)obj).Value1 : 0,
 				(obj, value) => {
@@ -65,7 +68,7 @@ namespace S2ObjectDefinitions.Global
 		
 		public override ReadOnlyCollection<byte> Subtypes
 		{
-			get { return new ReadOnlyCollection<byte>(new byte[] {0, 1, 2, 3, 4, 5, 6, 7, 0x80, 0x84, 0x85}); }
+			get { return new ReadOnlyCollection<byte>(new byte[] {0, 1, 2, 3, 4, 5, 6, 7}); }
 		}
 		
 		public override PropertySpec[] CustomProperties
@@ -76,9 +79,7 @@ namespace S2ObjectDefinitions.Global
 		public override string SubtypeName(byte subtype)
 		{
 			string[] directions = {"Upwards", "Right", "Left", "Down", "Up Right", "Up Left", "Down Right", "Down Left"};
-			string name = directions[subtype & 7];
-			if (subtype >= 0x80) name += " (Twirl)";
-			return name;
+			return directions[subtype & 7];
 		}
 
 		public override Sprite Image

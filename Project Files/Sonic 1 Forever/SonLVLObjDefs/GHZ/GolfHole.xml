@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ObjDef xmlns="http://www.sonicretro.org">
   <Images>
-    <ImageFromSheet id="pole" sheet="Global/KnuxGreyShield.gif" sourcex="99" sourcey="191" width="29" height="64">
+    <ImageFromSheet id="pole" sheet="Global/Items.gif" sourcex="256" sourcey="1" width="29" height="64">
       <Offset X="-8" Y="-44" />
     </ImageFromSheet>
-    <ImageFromSheet id="flag" sheet="Global/KnuxGreyShield.gif" sourcex="129" sourcey="195" width="19" height="20">
+    <ImageFromSheet id="flag" sheet="Global/Items.gif" sourcex="286" sourcey="1" width="19" height="20">
       <Offset X="2" Y="-14" />
     </ImageFromSheet>
   </Images>

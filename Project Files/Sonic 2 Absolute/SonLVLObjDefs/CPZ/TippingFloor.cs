@@ -55,8 +55,12 @@ namespace S2ObjectDefinitions.CPZ
 				(obj) => (obj.PropertyValue >> 4) & 3,
 				(obj, value) => obj.PropertyValue = (byte)((obj.PropertyValue & ~0x70) | ((int)value << 4)));
 			
+			// In the latest Absolute version, they changed this functionality to instead place chunk 138 where this object is and delete the object,
+			//   rather than actually keeping the object upright
+			// Still.. while we *could* draw a 128x128 box showing which chunk is going to be changed, let's not bother since the idea is the same anyways
+			// (and also drawing a 128x128 box would be really unsightly)
 			properties[2] = new PropertySpec("VS Disable", typeof(bool), "Extended",
-				"If this floor should always remain upright in 2P VS mode.", null,
+				"If this floor should always remain upright in 2P VS mode and Time Attack.", null,
 				(obj) => obj.PropertyValue > 0x7F,
 				(obj, value) => obj.PropertyValue = (byte)((obj.PropertyValue & ~0x80) | ((bool)value ? 0x80 : 0x00)));
 		}

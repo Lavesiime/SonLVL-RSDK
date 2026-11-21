@@ -3,15 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Drawing;
 
-namespace S2AObjectDefinitions.DEZ
-{
-	class OneWayDoor : S2ObjectDefinitions.CPZ.OneWayDoor
-	{
-		// #Absolute - they removed the object's sprite flip, so
-		public override bool flip { get { return false; } }
-	}
-}
-
 namespace S2ObjectDefinitions.CPZ
 {
 	class OneWayDoor : ObjectDefinition
@@ -19,11 +10,9 @@ namespace S2ObjectDefinitions.CPZ
 		private Sprite[] sprites = new Sprite[2];
 		private PropertySpec[] properties = new PropertySpec[1];
 		
-		public virtual bool flip { get { return true; } }
-		
 		public override void Init(ObjectData data)
 		{
-			if (LevelData.StageInfo.folder.EndsWith("Zone02") || LevelData.StageInfo.folder.EndsWith("Zone12")) // yeah DEZ loads the CPZ sheet too
+			if (LevelData.StageInfo.folder.EndsWith("Zone02"))
 			{
 				sprites[0] = new Sprite(LevelData.GetSpriteSheet("CPZ/Objects.gif").GetSection(206, 142, 16, 64), -8, -32);
 			}
@@ -32,7 +21,7 @@ namespace S2ObjectDefinitions.CPZ
 				sprites[0] = new Sprite(LevelData.GetSpriteSheet("MBZ/Objects.gif").GetSection(93, 312, 16, 64), -8, -32);
 			}
 			
-			sprites[1] = new Sprite(sprites[0], flip, false);
+			sprites[1] = new Sprite(sprites[0], true, false);
 				
 			properties[0] = new PropertySpec("Open From", typeof(int), "Extended",
 				"Which direction this Door should be opened from.", null, new Dictionary<string, int>

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Drawing;
 
-namespace S2ObjectDefinitions.Special
+namespace S2AObjectDefinitions.Special
 {
 	class StartMessage : Special.Checkpoint
 	{
@@ -20,22 +20,24 @@ namespace S2ObjectDefinitions.Special
 		
 		public virtual Sprite GetFrame()
 		{
-			return new Sprite(LevelData.GetSpriteSheet("Special/Objects.gif").GetSection(199, 165, 32, 16), -16, -8); // checkpoint sprite
+			BitmapBits sheet = LevelData.GetSpriteSheet("Special/Objects.gif");
+			return new Sprite(
+				new Sprite(sheet.GetSection(415, 122, 96, 48), -48, -24),  // Sonic emblem
+				new Sprite(sheet.GetSection(463, 42, 48, 48), -24, -24));  // Thumbs up 👍
 		}
 		
 		public override void Init(ObjectData data)
 		{
 			sprite = GetFrame();
 			
-			// #Absolute (kinda) - i'm half sure amy's gonna be added in the next update, so i'm leaving mentions of her here in case she is
-			
 			properties[0] = new PropertySpec("Rings - 2P", typeof(int), "Extended",
-				"How many rings the player should need to past the next checkpoint when two players are active (S&&T, K&&T, A&&T).", null,
+				"How many rings the player should need to past the next checkpoint when two players are active (S&&T, K&&T).", null,
 				(obj) => ((V4ObjectEntry)obj).Value0,
 				(obj, value) => ((V4ObjectEntry)obj).Value0 = (int)value);
 			
-			properties[1] = new PropertySpec("Rings - STA", typeof(int), "Extended",
-				"How many rings the player should need to past the next checkpoint if the current player is just Sonic/Tails/Amy alone.", null,
+			// #Absolute - not much but we just remove the mentions of Amy here
+			properties[1] = new PropertySpec("Rings - ST", typeof(int), "Extended",
+				"How many rings the player should need to past the next checkpoint if the current player is just Sonic or Tails alone.", null,
 				(obj) => ((V4ObjectEntry)obj).Value1,
 				(obj, value) => ((V4ObjectEntry)obj).Value1 = (int)value);
 			

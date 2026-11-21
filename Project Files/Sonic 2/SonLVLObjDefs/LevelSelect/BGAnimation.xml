@@ -9,8 +9,14 @@
     </ImageFromSheet>
   </Images>
   <Properties>
-    <Property name="Hidden" description="If the zone preview should be hidden or not. The background will be animated regardless of what this value is set to." type="bool" startbit="0" length="8" />
+    <Property name="Visible" description="If the zone preview is displayed. The background will be animated regardless of what this value is set to." type="visible" startbit="0" length="8" />
   </Properties>
+  <Enums>
+    <Enum name="visible">
+      <EnumMember name="True" />
+      <EnumMember name="False" />
+    </Enum>
+  </Enums>
   <ImageSets>
     <ImageSet id="sonicm">
       <ImageRef image="frame" />

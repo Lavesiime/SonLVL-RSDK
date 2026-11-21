@@ -9,7 +9,7 @@ namespace S1FObjectDefinitions.Global
 	class InvisibleBlock : ObjectDefinition
 	{
 		private PropertySpec[] properties = new PropertySpec[3];
-		private readonly Sprite[] sprites = new Sprite[6];
+		private readonly Sprite[] sprites = new Sprite[7];
 		
 		public override void Init(ObjectData data)
 		{
@@ -17,11 +17,16 @@ namespace S1FObjectDefinitions.Global
 			sprites[0] = new Sprite(sheet.GetSection(1, 176, 16, 14), -8, -7);
 			sprites[1] = new Sprite(sheet.GetSection(17, 176, 16, 14), -8, -7);
 			sprites[2] = new Sprite(sheet.GetSection(1, 190, 16, 14), -8, -7);
-			sprites[4] = new Sprite(sheet.GetSection(77, 108, 16, 14), -8, -7); // right eject Knuckles icon, #Forever
-			sprites[3] = new Sprite(sprites[4], true, false); // flip it for the left eject type
+			
+			// #Forever adds two new types, a Knuckles climb eject and an upwards eject
+			
+			sprites[5] = new Sprite(sheet.GetSection(77, 108, 16, 14), -8, -7); // right eject Knuckles icon, #Forever
+			sprites[3] = new Sprite(sprites[5], true, false); // flip it for the left eject type
+			
+			sprites[4] = new Sprite(sheet.GetSection(206, 26, 16, 14), -8, -7); // upwards eject
 			
 			// object icon, 2x2 box
-			sprites[5] = new Sprite(new Sprite(sprites[0], -8, -8), new Sprite(sprites[0],  8, -8),
+			sprites[6] = new Sprite(new Sprite(sprites[0], -8, -8), new Sprite(sprites[0],  8, -8),
 			                        new Sprite(sprites[0], -8,  8), new Sprite(sprites[0],  8,  8));
 			
 			properties[0] = new PropertySpec("Width", typeof(int), "Extended",
@@ -34,16 +39,18 @@ namespace S1FObjectDefinitions.Global
 				(obj) => (obj.PropertyValue & 0x0f) + 1,
 				(obj, value) => obj.PropertyValue = (byte)((obj.PropertyValue & ~0x0f) | Math.Min(Math.Max((int)value - 1, 0), 15)));
 			
-			// Some time between Forever 1.5.0 and the project going public on Github, they changed the Knuckles eject type from 7 to 3
-			// that's kind of.. bad news for us, but let's just stick with the new ID instead of the old one
 			properties[2] = new PropertySpec("Mode", typeof(int), "Extended",
 				"How this Invisible Block will act.", null, new Dictionary<string, int>
 				{
 					{ "Solid", 0 },
 					{ "Eject Left", 1 },
 					{ "Eject Right", 2 },
-					{ "Ledge Eject Left", 3 }, // new #Forever type
-					{ "Ledge Eject Right", 0x103 } // let's keep them together here for simplicity's sake
+					
+					// new #Forever types
+					// For the ledge ejects, let's combine the dir+prop val into one here for simplicity's sake
+					{ "Ledge Eject Left", 3 }, 
+					{ "Ledge Eject Right", 0x103 },
+					{ "Eject Upwards", 4 }
 				},
 				(obj) => {
 						int result = ((V4ObjectEntry)obj).State;
@@ -85,12 +92,12 @@ namespace S1FObjectDefinitions.Global
 
 		public override Sprite Image
 		{
-			get { return sprites[5]; }
+			get { return sprites[6]; }
 		}
 
 		public override Sprite SubtypeImage(byte subtype)
 		{
-			return sprites[5];
+			return sprites[6];
 		}
 
 		public override Sprite GetSprite(ObjectEntry obj)
@@ -101,10 +108,10 @@ namespace S1FObjectDefinitions.Global
 			int sx = (obj.PropertyValue & 0xf0) >> 1;
 			int sy = (obj.PropertyValue & 0x0f) << 3;
 			
-			int index = (((V4ObjectEntry)obj).State < 3) ? ((V4ObjectEntry)obj).State : 0;
+			int index = (((V4ObjectEntry)obj).State < 5) ? ((V4ObjectEntry)obj).State : 0;
 			
 			if (((V4ObjectEntry)obj).State == 3)
-				index = (((V4ObjectEntry)obj).Direction == RSDKv3_4.Tiles128x128.Block.Tile.Directions.FlipNone) ? 3 : 4;
+				index = (((V4ObjectEntry)obj).Direction == RSDKv3_4.Tiles128x128.Block.Tile.Directions.FlipNone) ? 3 : 5;
 			
 			Sprite row = new Sprite();
 			for (int i = 0; i < width; i++) // make a row, first

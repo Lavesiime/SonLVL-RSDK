@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ObjDef xmlns="http://www.sonicretro.org" Image="cloud">
+  <Images>
+    <ImageFromSheet id="cloud" sheet="MBZ/Objects.gif" sourcex="2" sourcey="393" width="62" height="26">
+      <Offset X="-31" Y="-13"/>
+    </ImageFromSheet>
+  </Images>
+  <Properties>
+    <Property name="Speed" description="How fast this cloud should move." type="speeds" startbit="0" length="8" />
+  </Properties>
+  <Enums>
+    <Enum name="speeds">
+      <EnumMember name="Fast" />
+      <EnumMember name="Medium" />
+      <EnumMember name="Slow" />
+    </Enum>
+  </Enums>
+  <Subtypes>
+    <Subtype id="00" name="Fast Speed" image="cloud" />
+    <Subtype id="01" name="Medium Speed" image="cloud" />
+    <Subtype id="02" name="Slow Speed" image="cloud" />
+  </Subtypes>
+</ObjDef>

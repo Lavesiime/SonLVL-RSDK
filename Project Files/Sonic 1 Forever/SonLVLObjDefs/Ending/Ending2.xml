@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ObjDef xmlns="http://www.sonicretro.org">
+  <Images>
+    <ImageFromSheet id="island_l" sheet="Ending/Ending2.gif" sourcex="82" sourcey="1" width="132" height="29">
+      <Offset X="-132" Y="-29" />
+    </ImageFromSheet>
+    <ImageFromSheet id="island_r" sheet="Ending/Ending2.gif" sourcex="82" sourcey="31" width="132" height="29">
+      <Offset X="0" Y="-29" />
+    </ImageFromSheet>
+  </Images>
+  <ImageSets>
+    <ImageSet id="island">
+      <ImageRef image="island_l" />
+      <ImageRef image="island_r" />
+    </ImageSet>
+  </ImageSets>
+  <DefaultImage>
+    <ImageSetRef set="island" />
+  </DefaultImage>
+</ObjDef>
