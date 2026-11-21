@@ -5779,6 +5779,10 @@ namespace SonicRetro.SonLVL.GUI
 
 		private bool ImportImage(Bitmap bmp, Bitmap colbmp1, Bitmap colbmp2, Bitmap pribmp, ushort[,] layout, ImportFlags flags = ImportFlags.Normal)
 		{
+#if !DEBUG
+			// temp: disable the feature on release builds
+			flags &= ~ImportFlags.DetectCompositeImgPalette;
+#endif
 			// TODO: for below, only apply if image import is successful; revert otherwise
 			// TODO: maybe let the user specify their transparency colour?
 			Color[] oldPalette = null;
